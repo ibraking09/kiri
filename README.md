@@ -3,8 +3,7 @@
 </p>
 
 <p align="center">
-  My Hyprland desktop on CachyOS.<br>
-  Quiet, mostly grey, with old Japanese prints for wallpapers.
+  My Hyprland setup on CachyOS.
 </p>
 
 <p align="center">
@@ -18,7 +17,9 @@
 
 <img src="docs/screenshots/desktop.webp" alt="Empty desktop: a snowy river village under a thin bar" width="100%">
 
-*Kiri* (霧) is Japanese for mist. The bar, launcher, notifications, menus and login screen are all built with [Quickshell](https://quickshell.org) and share one set of colours. The interface stays grey so the wallpaper gets to be the colourful part. The one exception is a small red mark for things that are urgent, failed or recording.
+I lowk made kiri because every other WM setup seemed either too complicated or had too much bloat in them, so this was a good middle ground of minimalism and actual usability. I also kept removing stuff I wasn't gonna use, like a now playing widget and a calculator in the launcher, so what's left is pretty much just what I need.
+
+Kiri (霧) means mist in Japanese. The bar, launcher, notifications and login screen are all made in [Quickshell](https://quickshell.org).
 
 ## Screenshots
 
