@@ -1,0 +1,30 @@
+# 霧 KIRI — apps the launcher doesn't show (one desktop-file id per line, without
+# ".desktop"). They stay installed and still work from a terminal or as file
+# handlers. Delete a line to bring an app back; the launcher re-reads this on save.
+
+# CachyOS tools
+cachyos-hello
+cachyos-pi
+cachyos-eac-boot
+org.cachyos.KernelManager
+org.cachyos.scx-manager
+
+# settings panels (Volume Control stays reachable from the audio sheet's "Advanced…")
+nvidia-settings
+qt6ct
+thunar-settings
+org.pulseaudio.pavucontrol
+
+# terminal & dev tools
+micro
+vim
+
+# odd utilities
+qv4l2
+qvidcap
+thunar-bulk-rename
+xarchiver
+org.gnome.Loupe
+
+# meant for other desktops (OnlyShowIn=XFCE), but the launcher doesn't read OnlyShowIn
+xfce4-about

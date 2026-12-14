@@ -1,0 +1,69 @@
+/* 霧 KIRI — ReGreet (GTK4). Palette: theme/palette.toml */
+@define-color ink      #0c0c0d;
+@define-color charcoal #141416;
+@define-color graphite #1c1d20;
+@define-color slate    #26272b;
+@define-color ash      #62646a;
+@define-color stone    #8b8d93;
+@define-color silver   #b8b9bd;
+@define-color washi    #e8e4dc;
+@define-color shu      #d0583f;
+
+window { background-color: @ink; color: @washi; font-family: "Inter"; }
+
+/* Frames are bare by default: ReGreet also wraps the (often empty) message
+   label and the clock in frames, and GTK4 CSS has no :empty / :has(). */
+frame { background: none; border: none; box-shadow: none; padding: 0; }
+frame > border { border: none; }
+
+/* the floating login card — its frame holds a grid */
+frame > grid {
+  background-color: alpha(@charcoal, 0.82);
+  border: 1px solid alpha(@washi, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px alpha(black, 0.38);
+  padding: 20px 22px 18px;
+}
+
+/* clock + messages: plain text over the blurred image */
+frame > label { color: @washi; text-shadow: 0 1px 6px alpha(black, 0.45); }
+
+label { color: @silver; }
+label.title, label.title-1, label.title-2 { color: @washi; font-weight: 300; }
+/* greeting — mincho, light, a little tracking */
+grid > label:first-child { font-family: "Noto Serif CJK JP"; font-weight: 400; font-size: 17px; letter-spacing: 2px; color: @washi; margin-bottom: 6px; }
+
+entry, dropdown > button, combobox > box > button {
+  background-color: alpha(@ink, 0.6);
+  color: @washi;
+  border: 1px solid alpha(@washi, 0.08);
+  border-radius: 4px;
+  min-height: 32px;
+  box-shadow: none;
+  outline: none;
+}
+entry:focus-within { border-color: alpha(@silver, 0.45); }
+entry > text > placeholder { color: @ash; }
+
+button {
+  background-image: none;
+  background-color: @graphite;
+  color: @silver;
+  border: 1px solid alpha(@washi, 0.08);
+  border-radius: 4px;
+  box-shadow: none;
+  min-height: 32px;
+  padding: 0 14px;
+}
+button:hover { background-color: @slate; color: @washi; }
+/* Login: quiet — graphite plate, washi text, a slightly brighter hairline */
+button.suggested-action { background-color: @slate; color: @washi; border-color: alpha(@washi, 0.18); }
+button.suggested-action:hover { background-color: #303136; border-color: alpha(@washi, 0.30); }
+button.suggested-action:disabled { background-color: @graphite; color: @ash; border-color: alpha(@washi, 0.06); }
+button.destructive-action { background-color: @graphite; color: @shu; }
+
+popover > contents, popover.menu > contents {
+  background-color: @graphite; color: @washi;
+  border: 1px solid alpha(@washi, 0.08); border-radius: 8px;
+}
+infobar, .error { color: @shu; }

@@ -1,0 +1,30 @@
+# 霧 KIRI — ReGreet. Installed to /etc/greetd/regreet.toml
+skip_selection = false
+
+[background]
+path = "/usr/share/backgrounds/kiri/greeter.jpg"
+fit = "Cover"
+
+[env]
+XCURSOR_THEME = "Bibata-Modern-Classic"
+XCURSOR_SIZE = "24"
+
+[GTK]
+application_prefer_dark_theme = true
+cursor_theme_name = "Bibata-Modern-Classic"
+cursor_blink = false
+font_name = "Inter 12"
+icon_theme_name = "Papirus-Dark"
+theme_name = "Adwaita"
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]
+
+[appearance]
+greeting_msg = "おかえり"
+
+[widget.clock]
+format = "%H:%M"
+resolution = "1s"
+label_width = 120

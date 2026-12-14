@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""霧 KIRI — start an app in its own systemd scope (app.slice).
+
+  kiri-launch [--dir DIR] [--term] [--name NAME] -- EXEC-LINE...
+
+Used by the shell's launcher. Without it, launched apps are children of the
+shell and live in kiri-shell.service's cgroup: restarting the shell (or a crash
+and auto-restart) would close them all. EXEC-LINE is a desktop entry's Exec value
+(one string) or an argv; field codes (%U, %f, …) are removed per the
+Desktop Entry spec."""
+import os, re, shlex, sys
+
+args = sys.argv[1:]
+wd, term, name = None, False, "app"
+while args and args[0] != "--":
+    a = args.pop(0)
+    if a == "--dir": wd = args.pop(0)
+    elif a == "--term": term = True
+    elif a == "--name": name = args.pop(0)
+if args and args[0] == "--": args.pop(0)
+if not args: sys.exit("usage: kiri-launch [--dir DIR] [--term] [--name NAME] -- EXEC")
+
+argv = shlex.split(args[0]) if len(args) == 1 else args
+argv = [re.sub(r"%%", "%", a) for a in argv if not re.fullmatch(r"%[fFuUdDnNickvm]", a)]
+argv = [re.sub(r"%[fFuUdDnNickvm]", "", a) for a in argv]
+if term: argv = ["kitty", "-e"] + argv
+
+unit = "app-kiri-" + (re.sub(r"[^A-Za-z0-9_.-]", "_", name)[:40] or "app") + f"-{os.getpid()}"
+if wd and os.path.isdir(os.path.expanduser(wd)): os.chdir(os.path.expanduser(wd))
+else: os.chdir(os.path.expanduser("~"))
+os.execvp("systemd-run", ["systemd-run", "--user", "--scope", "--quiet", "--collect",
+                          "--slice=app.slice", f"--unit={unit}", "--"] + argv)

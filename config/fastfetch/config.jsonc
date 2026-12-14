@@ -1,0 +1,43 @@
+// 霧 KIRI — fastfetch (runs as fish's greeting). Logo: tools/make-fastfetch-logo.
+// Monochrome ink: stone keys, washi values, one hairline; colours only in the swatch row.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "kitty-direct",
+    "source": "~/.config/fastfetch/kiri.png",
+    "width": 22,
+    "height": 10,
+    "padding": { "top": 2, "left": 3, "right": 4 }
+  },
+  "display": {
+    "separator": "   ",
+    "brightColor": false,
+    "color": { "keys": "38;2;139;141;147", "output": "38;2;220;216;208", "title": "38;2;232;228;220", "separator": "38;2;98;100;106" },
+    "key": { "width": 14 },
+    "bar": { "char": { "elapsed": "━", "total": "━" }, "border": { "left": "", "right": "" }, "width": 12, "color": { "elapsed": "38;2;184;185;189", "total": "38;2;52;53;58" } },
+    "percent": { "type": ["num", "bar"], "color": { "green": "38;2;147;168;141", "yellow": "38;2;201;166;107", "red": "38;2;208;88;63" } },
+    "size": { "binaryPrefix": "iec", "ndigits": 1 },
+    "constants": ["38;2;98;100;106"]
+  },
+  "modules": [
+    "break",
+    { "type": "title", "format": "{user-name-colored}{at-symbol-colored}{host-name-colored}", "color": { "user": "38;2;232;228;220", "at": "38;2;98;100;106", "host": "38;2;184;185;189" } },
+    { "type": "custom", "format": "\u001b[{$1}m霧 KIRI  ·  mist over graphite" },
+    { "type": "custom", "format": "\u001b[{$1}m─────────────────────────────" },
+    { "type": "os",       "key": "  os",       "format": "{pretty-name}" },
+    { "type": "kernel",   "key": "  kernel",   "format": "{release}" },
+    { "type": "wm",       "key": "  wm",       "format": "{pretty-name} {version}" },
+    { "type": "shell",    "key": "  shell",    "format": "{pretty-name} {version}" },
+    { "type": "terminal", "key": "  term",     "format": "{pretty-name} {version}" },
+    { "type": "cpu",      "key": "  cpu",      "format": "{name}  \u001b[{$1}m{cores-logical}t · {freq-max}" },
+    { "type": "gpu",      "key": "󰢮  gpu",      "format": "{name}", "hideType": "integrated" },
+    { "type": "memory",   "key": "󰍛  memory",   "format": "{used} / {total}  {percentage-bar}" },
+    { "type": "disk",     "key": "󰋊  system", "folders": "/",             "format": "{size-used} / {size-total}  {size-percentage-bar}" },
+    { "type": "disk",     "key": "󰋊  nvme", "folders": "/mnt/NVME-SSD", "format": "{size-used} / {size-total}  {size-percentage-bar}" },
+    { "type": "disk",     "key": "󰋊  sata", "folders": "/mnt/SATA-SSD", "format": "{size-used} / {size-total}  {size-percentage-bar}" },
+    { "type": "packages", "key": "󰟖  packages", "format": "{all}" },
+    { "type": "uptime",   "key": "󰅐  uptime" },
+    "break",
+    { "type": "colors", "symbol": "circle", "paddingLeft": 0 }
+  ]
+}

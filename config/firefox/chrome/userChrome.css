@@ -1,0 +1,87 @@
+/* 霧 KIRI — Firefox browser chrome. Palette: theme/palette.toml.
+   Only colours, radii and a few quiet removals; layout stays Firefox's own. */
+:root {
+  --kiri-ink: #0c0c0d; --kiri-charcoal: #141416; --kiri-graphite: #1c1d20; --kiri-slate: #26272b;
+  --kiri-ash: #62646a; --kiri-stone: #8b8d93; --kiri-silver: #b8b9bd; --kiri-washi: #e8e4dc; --kiri-shu: #d0583f;
+  --kiri-hairline: rgba(232, 228, 220, 0.08);
+
+  /* frame and tabs */
+  --lwt-accent-color: var(--kiri-charcoal) !important;
+  --lwt-accent-color-inactive: var(--kiri-charcoal) !important;
+  --lwt-text-color: var(--kiri-silver) !important;
+  --tab-selected-bgcolor: var(--kiri-slate) !important;
+  --tab-selected-textcolor: var(--kiri-washi) !important;
+  --tab-hover-background-color: rgba(232, 228, 220, 0.05) !important;
+  --tab-border-radius: 6px !important;
+  --tab-min-height: 30px !important;
+  --tab-loading-fill: var(--kiri-silver) !important;
+  --lwt-tab-line-color: transparent !important;
+
+  /* toolbar */
+  --toolbar-bgcolor: var(--kiri-charcoal) !important;
+  --toolbar-color: var(--kiri-washi) !important;
+  --toolbarbutton-icon-fill: var(--kiri-silver) !important;
+  --toolbarbutton-hover-background: var(--kiri-graphite) !important;
+  --toolbarbutton-active-background: var(--kiri-slate) !important;
+  --toolbarbutton-border-radius: 4px !important;
+  --chrome-content-separator-color: var(--kiri-hairline) !important;
+
+  /* address bar */
+  --toolbar-field-background-color: var(--kiri-graphite) !important;
+  --toolbar-field-focus-background-color: var(--kiri-ink) !important;
+  --toolbar-field-color: var(--kiri-washi) !important;
+  --toolbar-field-focus-color: var(--kiri-washi) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-focus-border-color: rgba(184, 185, 189, 0.45) !important;
+  --urlbar-box-bgcolor: var(--kiri-graphite) !important;
+  --urlbarView-highlight-background: var(--kiri-slate) !important;
+  --urlbarView-highlight-color: var(--kiri-washi) !important;
+  --urlbarView-separator-color: var(--kiri-hairline) !important;
+
+  /* menus and panels */
+  --arrowpanel-background: var(--kiri-graphite) !important;
+  --arrowpanel-color: var(--kiri-washi) !important;
+  --arrowpanel-border-color: var(--kiri-hairline) !important;
+  --arrowpanel-border-radius: 8px !important;
+  --panel-separator-color: var(--kiri-hairline) !important;
+  --button-hover-bgcolor: var(--kiri-slate) !important;
+
+  /* sidebar */
+  --sidebar-background-color: var(--kiri-charcoal) !important;
+  --sidebar-text-color: var(--kiri-silver) !important;
+  --sidebar-border-color: var(--kiri-hairline) !important;
+
+  /* no blue: focus rings and primary buttons in washi on ink */
+  --focus-outline-color: var(--kiri-silver) !important;
+  --color-accent-primary: var(--kiri-washi) !important;
+  --color-accent-primary-hover: #f4f2ed !important;
+  --color-accent-primary-active: var(--kiri-silver) !important;
+  --button-text-color-primary: var(--kiri-ink) !important;
+}
+
+/* frame: one flat charcoal plane, hairline under the toolbar */
+#navigator-toolbox { background: var(--kiri-charcoal) !important; border-bottom: 1px solid var(--kiri-hairline) !important; }
+#nav-bar, #PersonalToolbar { background: transparent !important; box-shadow: none !important; }
+
+/* tabs: flat plates, no shadows */
+.tab-background { box-shadow: none !important; border: none !important; }
+.tab-background:is([selected], [multiselected]) { background: var(--kiri-slate) !important; }
+.tab-label { font-size: 12px !important; }
+.tab-close-button { opacity: 0.6; }
+.tab-close-button:hover { opacity: 1; background: rgba(232, 228, 220, 0.08) !important; }
+
+/* address bar: quiet plate, hairline on focus, no glow */
+#urlbar { --urlbar-height: 30px !important; --toolbarbutton-border-radius: 6px !important; }
+:is(#urlbar-background, .urlbar-background) {
+  border: 1px solid transparent !important; box-shadow: none !important; border-radius: 6px !important; outline: none !important;
+}
+#urlbar:is([focused], [open]) :is(#urlbar-background, .urlbar-background) {
+  border-color: rgba(184, 185, 189, 0.40) !important; box-shadow: none !important; outline: none !important;
+}
+#urlbar :is(#identity-box, #searchmode-switcher, .searchmode-switcher) { border-radius: 4px !important; }
+
+/* window buttons are never shown in KIRI (gtk decoration layout ":") */
+.titlebar-buttonbox-container { display: none !important; }
+
+/* quiet removals: the "Import bookmarks…" nag */
+#import-button { display: none !important; }

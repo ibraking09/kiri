@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""霧 KIRI — bring an app's window forward:  kiri-focus-app <desktop-entry> [app-name]
+
+Called by the shell when a notification is clicked. Wayland apps can't raise
+themselves without an activation token (the notification server doesn't hand
+one out), so the shell focuses the window itself. Matches Hyprland clients by
+class against the desktop entry, its StartupWMClass and the app name; picks the
+most recently focused match. Exits 1 if no window matches."""
+import json, os, subprocess, sys
+from pathlib import Path
+
+def norm(s): return (s or "").strip().lower().removesuffix(".desktop")
+
+entry, app = (sys.argv[1:] + ["", ""])[:2]
+keys = {k for k in (norm(entry), norm(app)) if k}
+if not keys: sys.exit(1)
+
+# StartupWMClass from the desktop file, e.g. org.telegram.desktop → TelegramDesktop
+if entry:
+    dirs = [os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local/share"))]
+    dirs += os.environ.get("XDG_DATA_DIRS", "/usr/local/share:/usr/share").split(":")
+    for d in dirs:
+        f = Path(d) / "applications" / (norm(entry) + ".desktop")
+        if f.is_file():
+            for line in f.read_text(errors="ignore").splitlines():
+                if line.startswith("StartupWMClass="):
+                    keys.add(norm(line.split("=", 1)[1]))
+            break
+# reverse-DNS ids: also try the last component (com.discordapp.Discord → discord)
+keys |= {k.rsplit(".", 1)[-1] for k in list(keys) if "." in k}
+
+clients = json.loads(subprocess.run(["hyprctl", "-j", "clients"], capture_output=True, text=True).stdout or "[]")
+def score(c):
+    cls = {norm(c.get("class")), norm(c.get("initialClass"))} - {""}
+    if cls & keys: return 2
+    if any(k in x or x in k for k in keys for x in cls if len(x) > 2 and len(k) > 2): return 1
+    return 0
+hits = [c for c in clients if score(c) and c.get("mapped", True)]
+if not hits: sys.exit(1)
+best = max(hits, key=lambda c: (score(c), -c.get("focusHistoryID", 999)))
+subprocess.run(["hyprctl", "dispatch", f'hl.dsp.focus({{ window = "address:{best["address"]}" }})'],
+               stdout=subprocess.DEVNULL)

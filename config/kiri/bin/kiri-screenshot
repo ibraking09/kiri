@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# 霧 KIRI — screenshot (Super + Shift + S): select a region → saved to
+# ~/Pictures/Screenshots and copied to the clipboard. Esc cancels.
+# The screen is frozen while you choose (see below).
+# Clicking the notification shows the file in Thunar; its "Open" button opens the image.
+set -euo pipefail
+dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+mkdir -p "$dir"
+file="$dir/kiri-$(date +%Y%m%d-%H%M%S).png"
+
+# Freeze first: capture the whole layout, show it as a still image (shell overlay
+# "freeze"), let slurp pick a region on top, then crop that same capture. What is
+# saved is exactly what was on screen when the key was pressed.
+full="$(mktemp --tmpdir="${XDG_RUNTIME_DIR:-/tmp}" kiri-shot-XXXXXX.png)"
+frozen=0
+cleanup() { (( frozen )) && qs -c kiri ipc call freeze stop >/dev/null 2>&1; rm -f "$full"; }
+trap cleanup EXIT
+grim -l 0 "$full"                     # uncompressed: fastest to write and to load
+
+if qs -c kiri ipc call freeze start "$full" >/dev/null 2>&1; then
+    frozen=1
+    # wait until the overlay is on screen (≤ 1 s); slurp then opens above it
+    for _ in $(seq 20); do
+        hyprctl layers -j | jq -e '[.. | objects | select(.namespace? == "kiri-freeze")] | length > 0' >/dev/null && break
+        sleep 0.05
+    done
+    sleep 0.03                        # one more frame for the image to be presented
+fi
+
+# slurp styled from the palette: ink scrim, washi hairline
+geom="$(slurp -b 0c0c0d73 -c e8e4dcb3 -s 00000000 -w 1 -d -F Inter)" || exit 0
+
+# slurp gives "X,Y WxH" in layout coordinates; the capture may be at a higher
+# scale (HiDPI), so convert with capture-width / layout-width
+read -r gx gy gw gh <<< "$(tr ',x' '  ' <<< "$geom")"
+read -r lx ly lw <<< "$(hyprctl monitors -j | jq -r '
+    (map(.x) | min) as $x | (map(.y) | min) as $y |
+    (map(.x + (if .transform % 2 == 1 then .height else .width end) / .scale) | max) as $r |
+    "\($x) \($y) \($r - $x)"')"
+read -r iw <<< "$(magick identify -format '%w' "$full")"
+crop="$(awk -v f="$iw" -v l="$lw" -v x="$gx" -v y="$gy" -v w="$gw" -v h="$gh" -v lx="$lx" -v ly="$ly" \
+    'BEGIN { k = f / l; printf "%dx%d+%d+%d", w*k + 0.5, h*k + 0.5, (x-lx)*k + 0.5, (y-ly)*k + 0.5 }')"
+magick "$full" -crop "$crop" +repage "$file"
+qs -c kiri ipc call freeze stop >/dev/null 2>&1; frozen=0
+wl-copy --type image/png < "$file"
+
+# the notification waits in the background for a click, until it is dismissed
+(
+    action="$(notify-send -a "Screenshot" -i "$file" \
+        -A "default=Show in folder" -A "open=Open" \
+        "Screenshot saved" "Copied to clipboard · $(basename "$file")" 2>/dev/null)" || exit 0
+    case "$action" in
+      default) dbus-send --session --type=method_call --dest=org.freedesktop.FileManager1 \
+                   /org/freedesktop/FileManager1 org.freedesktop.FileManager1.ShowItems \
+                   "array:string:file://$file" string:"" ;;
+      open)    xdg-open "$file" ;;
+    esac
+) >/dev/null 2>&1 &
+disown

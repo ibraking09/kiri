@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# 霧 KIRI — screen-share picker for xdg-desktop-portal-hyprland
+# (config/hypr/xdph.conf: screencopy:custom_picker_binary).
+# The portal reads "[SELECTION]…" from stdout; the QML picker writes its choice
+# to a temp file and this prints it, so Quickshell's own logging can't get mixed in.
+# Nothing printed = cancelled. If the KIRI picker fails to start, fall back to the stock one.
+out="$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/kiri-share.XXXXXX")"
+trap 'rm -f "$out"' EXIT
+[[ " $* " == *" --allow-token "* ]] && export KIRI_SHARE_ALLOW_TOKEN=1
+export KIRI_SHARE_OUT="$out"
+unset QT_QPA_PLATFORM   # the portal forces "wayland"; keep Quickshell's own default
+# The portal waits on the picker with no timeout, so a stuck picker would block
+# every later share request: give up (= cancel) after 2 minutes.
+timeout 120 qs -p "$HOME/.config/quickshell/kiri/share-picker.qml" >&2 2>/dev/null
+rc=$?
+# 0 = chose or cancelled; 124 = timed out; ≥128 = closed by a signal (all cancel); else it failed to start
+if (( rc == 0 || rc == 124 || rc >= 128 )); then
+    cat "$out"
+else
+    exec hyprland-share-picker "$@"
+fi

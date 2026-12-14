@@ -1,0 +1,15 @@
+[Unit]
+Description=KIRI clear clipboard history at login
+PartOf=graphical-session.target
+After=graphical-session.target
+Before=cliphist.service kiri-shell.service
+
+# Stays "active" for the whole session, so it runs once per login and a
+# restart of cliphist or the shell never clears the history.
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=%h/.config/kiri/bin/kiri-clip-clear
+
+[Install]
+WantedBy=graphical-session.target

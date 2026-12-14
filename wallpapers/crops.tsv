@@ -1,0 +1,12 @@
+# n	slug	x0	y0	x1	y1	anchor_x	anchor_y	(fractions of the source image; the largest 16:9 window inside the box, placed by anchor)
+01	kiri-no-miyajima	0.07	0.00	1.00	1.00	0.5	0.40
+02	narusawa-fuji	0.00	0.00	0.94	1.00	0.5	0.20
+03	ushibori-snow-night	0.10	0.09	0.93	0.96	0.5	0.60
+04	ayase-river-snow	0.03	0.03	0.99	0.97	0.0	0.50
+05	matsushima-moon	0.06	0.115	0.80	0.915	0.5	0.40
+06	hashidate-snow	0.10	0.10	0.90	0.94	0.5	0.50
+07	kiso-suhara-rain	0.06	0.03	0.96	0.84	0.5	0.70
+08	akashi-after-rain	0.045	0.04	0.97	0.83	0.5	0.30
+09	snow-at-tsukishima	0.035	0.00	0.985	0.86	0.5	0.20
+10	shiba-park-snow	0.09	0.00	0.96	1.00	0.5	0.40
+11	omori-coast	0.045	0.03	0.92	1.00	0.5	0.45

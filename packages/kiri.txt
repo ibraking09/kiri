@@ -1,0 +1,70 @@
+# 霧 KIRI — everything the desktop needs, all from the official CachyOS/Arch repos.
+#   sudo pacman -S --needed - < <(grep -v '^#' packages/kiri.txt)
+# (The NVIDIA driver, kernel and base system come from the CachyOS installer: not listed here.)
+
+# compositor, session, portals
+hyprland
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+hyprpolkitagent
+gnome-keyring
+qt5-wayland
+qt6-wayland
+# the shell (bar, launcher, sheets, notifications, pickers, greeter)
+quickshell
+# lock / idle / login, night light
+hyprlock
+hypridle
+hyprsunset
+greetd
+greetd-regreet
+cage
+# wallpaper, capture, clipboard
+awww
+imagemagick
+grim
+slurp
+gpu-screen-recorder
+wl-clipboard
+cliphist
+jq
+# files and archives
+thunar
+gvfs
+tumbler
+udiskie
+thunar-archive-plugin
+xarchiver
+7zip
+loupe
+gnome-text-editor
+celluloid
+unzip
+unrar
+# audio, network, media keys
+pipewire
+pipewire-pulse
+wireplumber
+pavucontrol
+networkmanager
+bluez
+bluez-utils
+playerctl
+upower
+power-profiles-daemon
+# look
+adw-gtk-theme
+qt6ct
+papirus-icon-theme
+bibata-cursor-theme
+inter-font
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+# terminal
+kitty
+fish
+fastfetch
+# btrfs data disks (system/setup-data-disks.sh)
+btrfs-progs

@@ -1,0 +1,9 @@
+# 霧 KIRI — hides the uwsm session from ReGreet (uwsm is not installed and
+# ReGreet ignores TryExec). Installed to /usr/local/share/kiri-greeter/wayland-sessions/,
+# which greetd puts first in XDG_DATA_DIRS for the greeter only.
+[Desktop Entry]
+Name=Hyprland (uwsm-managed)
+Exec=true
+Type=Application
+Hidden=true
+NoDisplay=true

@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""霧 KIRI — the date in Japanese numerals, for the lock screen.
+  kiri-jdate            十二月十日 木曜日
+  kiri-jdate --vertical one character per line (tategaki), weekday after a gap
+"""
+import datetime, sys
+
+D = "〇一二三四五六七八九"
+def kanji(n: int) -> str:
+    if n < 10: return D[n]
+    t, o = divmod(n, 10)
+    return ("" if t == 1 else D[t]) + "十" + (D[o] if o else "")
+
+d = datetime.date.today()
+date = f"{kanji(d.month)}月{kanji(d.day)}日"
+wday = "月火水木金土日"[d.weekday()] + "曜日"
+if "--vertical" in sys.argv:
+    print("\n".join(date) + "\n\n" + "\n".join(wday))
+else:
+    print(date, wday)

@@ -1,0 +1,44 @@
+/* 霧 KIRI — Firefox internal pages (new tab, home). Web pages are untouched. */
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+  :root, body {
+    --newtab-background-color: #141416 !important;
+    --newtab-background-color-secondary: #1c1d20 !important;
+    --newtab-text-primary-color: #e8e4dc !important;
+    --newtab-text-secondary-color: #8b8d93 !important;
+    --newtab-element-hover-color: #26272b !important;
+    --newtab-primary-action-background: #e8e4dc !important;
+    --newtab-button-background: #1c1d20 !important;
+    --color-accent-primary: #e8e4dc !important;
+    --color-accent-primary-hover: #f4f2ed !important;
+    --color-accent-primary-active: #b8b9bd !important;
+    --button-text-color-primary: #0c0c0d !important;
+    background-color: #141416 !important;
+  }
+  /* no colourful wordmark: the page is a calm field with the search box */
+  .logo-and-wordmark-wrapper, .logo-and-wordmark { display: none !important; }
+  .search-wrapper .search-handoff-button, .search-wrapper input {
+    background-color: #1c1d20 !important; border: 1px solid rgba(232, 228, 220, 0.08) !important;
+    box-shadow: none !important; color: #e8e4dc !important;
+  }
+  .top-site-outer .tile { background-color: #1c1d20 !important; box-shadow: none !important; }
+  .top-site-outer .tile .icon-wrapper { filter: grayscale(1) contrast(1.05); opacity: 0.85; }
+  .top-site-outer:hover .tile .icon-wrapper { filter: none; opacity: 1; }
+}
+
+/* every Firefox-internal page (settings, add-ons, downloads…): no purple, washi on ink */
+@-moz-document url-prefix("about:") {
+  :root {
+    --color-accent-primary: #e8e4dc !important;
+    --color-accent-primary-hover: #f4f2ed !important;
+    --color-accent-primary-active: #b8b9bd !important;
+    --color-accent-primary-selected: #e8e4dc !important;
+    --button-text-color-primary: #0c0c0d !important;
+    --focus-outline-color: #b8b9bd !important;
+    --in-content-page-background: #141416 !important;
+    --in-content-box-background: #1c1d20 !important;
+    --in-content-primary-button-background: #e8e4dc !important;
+    --in-content-primary-button-text-color: #0c0c0d !important;
+    --in-content-focus-outline-color: #b8b9bd !important;
+    --link-color: #e8e4dc !important;
+  }
+}

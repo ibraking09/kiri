@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# 霧 KIRI — night light.  kiri-nightlight toggle|on|off|status
+# Starts or stops hyprsunset (warmth: ~/.config/hypr/hyprsunset.conf). The service isn't
+# enabled, so every session starts with normal colours.
+set -euo pipefail
+unit=hyprsunset.service
+on() { systemctl --user is-active --quiet "$unit"; }
+
+case "${1:-toggle}" in
+  toggle) if on; then systemctl --user stop "$unit"; else systemctl --user start "$unit"; fi ;;
+  on)     systemctl --user start "$unit" ;;
+  off)    systemctl --user stop "$unit" ;;
+  status) if on; then echo on; else echo off; fi ;;
+  *) echo "usage: $0 toggle|on|off|status" >&2; exit 2 ;;
+esac

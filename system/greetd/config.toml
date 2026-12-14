@@ -1,0 +1,13 @@
+# 霧 KIRI — greetd. Installed to /etc/greetd/config.toml by system/install-system.sh
+# Recovery: switch to tty2 (Ctrl+Alt+F2), log in, and either
+#   sudo systemctl disable --now greetd        (back to plain TTY login), or
+#   set command = "agreety --cmd start-hyprland" below (text greeter).
+[terminal]
+vt = 1
+
+[default_session]
+# KIRI greeter (Quickshell in cage); falls back to ReGreet if it fails — see
+# /etc/greetd/kiri-greeter/run.sh. To use ReGreet directly instead:
+#   command = "env XDG_DATA_DIRS=/usr/local/share/kiri-greeter:/usr/local/share:/usr/share cage -s -m last -- regreet"
+command = "/etc/greetd/kiri-greeter/run.sh"
+user = "greeter"

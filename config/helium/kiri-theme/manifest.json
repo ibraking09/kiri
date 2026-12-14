@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "KIRI",
+  "version": "1.0",
+  "description": "霧 KIRI — mist over graphite. Charcoal frame, graphite toolbar, washi text.",
+  "theme": {
+    "colors": {
+      "frame":                        [20, 20, 22],
+      "frame_inactive":               [20, 20, 22],
+      "frame_incognito":              [12, 12, 13],
+      "frame_incognito_inactive":     [12, 12, 13],
+      "toolbar":                      [28, 29, 32],
+      "toolbar_text":                 [232, 228, 220],
+      "toolbar_button_icon":          [184, 185, 189],
+      "tab_text":                     [232, 228, 220],
+      "tab_background_text":          [139, 141, 147],
+      "tab_background_text_inactive": [98, 100, 106],
+      "tab_background_text_incognito":[139, 141, 147],
+      "bookmark_text":                [184, 185, 189],
+      "omnibox_background":           [20, 20, 22],
+      "omnibox_text":                 [232, 228, 220],
+      "button_background":            [0, 0, 0, 0],
+      "ntp_background":               [20, 20, 22],
+      "ntp_text":                     [232, 228, 220],
+      "ntp_link":                     [184, 185, 189],
+      "ntp_header":                   [28, 29, 32]
+    },
+    "tints": {
+      "buttons": [-1, 0, 0.75]
+    },
+    "properties": {
+      "ntp_logo_alternate": 1
+    }
+  }
+}

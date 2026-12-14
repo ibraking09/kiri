@@ -1,0 +1,15 @@
+# Runs after sdboot-kernel-update.hook (hooks run in filename order)
+# and removes the duplicate EAC entry that sdboot-manage regenerates.
+# linux-cachyos-eac.conf boots the EAC kernel WITHOUT the EAC kernel options,
+# so it does not pass EAC; the real entry is cachyos-eac.conf from eac-setup.
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = usr/lib/modules/*/vmlinuz
+Target = boot/vmlinuz*
+
+[Action]
+Description = Removing duplicate EAC systemd-boot entry
+When = PostTransaction
+Exec = /usr/bin/rm -f /boot/loader/entries/linux-cachyos-eac.conf

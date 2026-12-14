@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# 霧 KIRI — build system/greeter.jpg (login background) from a graded wallpaper.
+# Same treatment as the lock screen: heavy blur, darkened to ~55 %, fine grain.
+#   tools/make-greeter [wallpaper]     default: the current wallpaper
+set -euo pipefail
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+src="${1:-$(readlink -f "$HOME/.local/state/kiri/wallpaper-current")}"
+[[ -f "$src" ]] || { echo "no wallpaper: $src" >&2; exit 1; }
+magick "$src" -resize 2560x1440^ -gravity center -extent 2560x1440 \
+    -resize 25% -blur 0x9 -resize 400% \
+    -modulate 55,90,100 \
+    \( +clone -fill gray50 -colorize 100 -seed 11 -attenuate 0.18 +noise Gaussian -modulate 100,0 \) \
+    -compose overlay -composite \
+    -quality 90 -sampling-factor 4:4:4 "$repo/system/greeter.jpg"
+echo "wrote system/greeter.jpg from $(basename "$src")"

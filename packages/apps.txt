@@ -1,0 +1,14 @@
+# Your own apps (optional), also official repos.
+#   sudo pacman -S --needed - < <(grep -v '^#' packages/apps.txt)
+helium-browser-bin
+discord
+steam
+flatpak
+# games and downloads
+cachyos-gaming-meta
+prismlauncher
+heroic-games-launcher
+faugus-launcher
+protonplus
+fragments
+yt-dlp

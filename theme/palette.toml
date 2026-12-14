@@ -1,0 +1,66 @@
+# 霧 KIRI — single source of truth for colour, type and geometry.
+# Edit here, then run:  python3 theme/generate.py
+# Generated files are committed so a fresh install works without running the generator.
+
+[color]
+ink      = "#0c0c0d"  # 墨  deepest black
+charcoal = "#141416"  # 炭  glass tint base
+graphite = "#1c1d20"  #     raised surface / hover
+slate    = "#26272b"  #     selected rows, tracks
+ash      = "#62646a"  # 灰  decorative / disabled only (3.1:1)
+stone    = "#8b8d93"  #     secondary text (>=4.5:1)
+silver   = "#b8b9bd"  # 銀  body text, icons
+washi    = "#e8e4dc"  # 和紙 primary text, active
+shu      = "#d0583f"  # 朱  urgent / error / recording
+kogane   = "#c9a66b"  # 黄金 warning
+koke     = "#93a88d"  # 苔  success
+
+[alpha]
+glass        = 0.68   # charcoal — bar, sheets
+glass_strong = 0.82   # charcoal — launcher, notifications
+hairline     = 0.08   # washi — borders
+hairline_hi  = 0.14   # washi — top-edge highlight
+scrim        = 0.55   # ink — power overlay, lock dim
+border_active   = 0.45  # silver
+border_inactive = 0.07  # washi
+shadow          = 0.38
+shadow_inactive = 0.22
+
+# Terminal ANSI palette: muted, ink-wash semantic colours that stay readable.
+[term]
+background = "#0e0e10"
+foreground = "#dcd8d0"
+cursor     = "#e8e4dc"
+selection_bg = "#2f3035"
+selection_fg = "#e8e4dc"
+color0  = "#1c1d20"
+color8  = "#4f5157"
+color1  = "#c86a5a"
+color9  = "#d98373"
+color2  = "#93a88d"
+color10 = "#a9bba3"
+color3  = "#c9a66b"
+color11 = "#d8bb86"
+color4  = "#8a9bb0"
+color12 = "#a3b2c4"
+color5  = "#a8949f"
+color13 = "#bba9b3"
+color6  = "#8fa9a8"
+color14 = "#a7bebd"
+color7  = "#b8b9bd"
+color15 = "#e8e4dc"
+
+[font]
+ui      = "Inter"
+display = "Inter Display"
+serif_jp = "Noto Serif CJK JP"
+mono    = "JetBrainsMono Nerd Font"
+
+[geometry]
+bar_height = 32
+gap_in     = 4
+gap_out    = 12
+border     = 1
+radius_sm  = 4
+radius_md  = 8
+radius_lg  = 12

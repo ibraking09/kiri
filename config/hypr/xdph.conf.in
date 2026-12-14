@@ -1,0 +1,7 @@
+# 霧 KIRI — xdg-desktop-portal-hyprland. Template: install.sh writes xdph.conf
+# next to it with @HOME@ filled in (the portal runs the picker without a shell,
+# so the path must be absolute). Restart the portal after changes:
+#   systemctl --user restart xdg-desktop-portal-hyprland
+screencopy {
+    custom_picker_binary = @HOME@/.config/kiri/bin/kiri-share-picker
+}

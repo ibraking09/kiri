@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Forget the clipboard history: cliphist's database and the launcher's image
+# previews. Run once per login by kiri-clip-clear.service.
+#
+# The database file is removed rather than `cliphist wipe`d: wipe only frees the
+# pages inside the file, so old text stays readable in it. Entry ids then start
+# again from 1, so the previews (named by id) must always go with it.
+set -euo pipefail
+cache="${XDG_CACHE_HOME:-$HOME/.cache}"
+rm -f -- "$cache/cliphist/db"
+shopt -s nullglob
+for dir in "$cache"/quickshell/by-shell/*/clip; do
+    rm -f -- "$dir"/*.png
+done

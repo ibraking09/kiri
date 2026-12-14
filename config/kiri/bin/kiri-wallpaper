@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# 霧 KIRI — wallpaper control (awww).  kiri-wallpaper set <file>|restore|current
+# The chosen path is remembered in ~/.local/state/kiri/wallpaper so the
+# daemon, the lock screen and the picker all agree.
+set -euo pipefail
+state="${XDG_STATE_HOME:-$HOME/.local/state}/kiri"
+mkdir -p "$state"
+TRANS=(--transition-type fade --transition-duration 0.6 --transition-fps 165)
+
+# wait (max 3 s) for the daemon socket
+for _ in $(seq 30); do awww query >/dev/null 2>&1 && break; sleep 0.1; done
+
+case "${1:-restore}" in
+  set)
+    [[ -f "${2:-}" ]] || { echo "no such file: ${2:-}" >&2; exit 1; }
+    awww img "${TRANS[@]}" "$2"
+    realpath "$2" > "$state/wallpaper"
+    ln -sfn "$(realpath "$2")" "$state/wallpaper-current"
+    ;;
+  restore)
+    if [[ -f "$state/wallpaper" && -f "$(cat "$state/wallpaper")" ]]; then
+      awww img --transition-type none "$(cat "$state/wallpaper")"
+    else
+      awww clear 141416
+    fi
+    ;;
+  current) cat "$state/wallpaper" 2>/dev/null || true ;;
+  *) echo "usage: $0 set <file>|restore|current" >&2; exit 2 ;;
+esac

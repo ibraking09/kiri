@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# 霧 KIRI — screen recording via NVENC.  kiri-record toggle|start|stop|status
+# Records the focused monitor at 60 fps with desktop audio to ~/Videos/Recordings.
+set -euo pipefail
+dir="${XDG_VIDEOS_DIR:-$HOME/Videos}/Recordings"
+state="${XDG_RUNTIME_DIR:-/tmp}/kiri-record"
+mkdir -p "$dir" "$state"
+
+running() { [[ -f "$state/pid" ]] && kill -0 "$(cat "$state/pid")" 2>/dev/null; }
+indicator() { qs -c kiri ipc call recording set "$1" >/dev/null 2>&1 || true; }
+
+start() {
+  running && return 0
+  local mon file
+  mon="$(hyprctl -j activeworkspace | jq -r '.monitor')"
+  file="$dir/kiri-$(date +%Y%m%d-%H%M%S).mp4"
+  gpu-screen-recorder -w "$mon" -f 60 -k auto -q very_high -a default_output \
+      -cursor yes -o "$file" >"$state/log" 2>&1 &
+  echo $! > "$state/pid"
+  echo "$file" > "$state/file"
+  indicator true
+  notify-send -a "Recording" -u low "Recording started" "$mon · 60 fps" 2>/dev/null || true
+}
+
+stop() {
+  running || { rm -f "$state/pid"; return 0; }
+  kill -INT "$(cat "$state/pid")"
+  for _ in $(seq 50); do running || break; sleep 0.1; done
+  rm -f "$state/pid"; indicator false
+  notify-send -a "Recording" "Recording saved" "$(basename "$(cat "$state/file")")" 2>/dev/null || true
+}
+
+case "${1:-toggle}" in
+  toggle) if running; then stop; else start; fi ;;
+  start)  start ;;
+  stop)   stop ;;
+  status) if running; then echo recording; else echo idle; fi ;;
+  *) echo "usage: $0 toggle|start|stop|status" >&2; exit 2 ;;
+esac

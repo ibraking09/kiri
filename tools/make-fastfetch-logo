@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# 霧 KIRI — fastfetch logo: the ensō brush circle (tools/make_enso.py) with 霧 inside,
+# washi on transparent → config/fastfetch/kiri.png (shown with kitty's image protocol).
+set -euo pipefail
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+path="$(python3 -I "$REPO/tools/make_enso.py")"
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+cat > "$tmp/enso.svg" <<SVG
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="480" height="480">
+  <path d="$path" fill="#e8e4dc"/>
+  <text x="8" y="8.15" font-family="Noto Serif CJK JP" font-weight="500" font-size="5.6"
+        fill="#e8e4dc" fill-opacity="0.92" text-anchor="middle" dominant-baseline="central">霧</text>
+</svg>
+SVG
+magick -background none "$tmp/enso.svg" -trim +repage -bordercolor none -border 6 "$REPO/config/fastfetch/kiri.png"
+magick identify -format '%f %wx%h\n' "$REPO/config/fastfetch/kiri.png"

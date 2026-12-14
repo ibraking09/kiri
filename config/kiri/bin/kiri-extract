@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# 霧 KIRI — extract archives next to themselves (Thunar double-click).
+#   kiri-extract ARCHIVE...
+# Uses xarchiver --ensure-directory, like Thunar's right-click "Extract Here":
+# loose files go into a folder named after the archive, a single top folder
+# is kept as is. Afterwards a notification; clicking it opens the result.
+set -u
+for f in "$@"; do
+    f="$(realpath -- "$f")" || continue
+    dir="$(dirname -- "$f")"
+    before="$(ls -1A -- "$dir")"
+    ( cd -- "$dir" && xarchiver --ensure-directory "$f" ) || continue
+    new="$(comm -13 <(printf '%s\n' "$before" | sort) <(ls -1A -- "$dir" | sort))"
+    [[ -n "$new" ]] || continue
+    # open the new folder if there is exactly one, else the archive's folder
+    target="$dir"
+    if [[ "$(printf '%s\n' "$new" | wc -l)" -eq 1 && -d "$dir/$new" ]]; then target="$dir/$new"; fi
+    (
+        a="$(notify-send -a "Files" -i folder -A "default=Open" \
+             "Extracted $(basename -- "$f")" "into ${target/#$HOME/\~}")"
+        [[ "$a" == default ]] && thunar "$target"
+    ) >/dev/null 2>&1 &
+done
