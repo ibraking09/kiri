@@ -1,35 +1,75 @@
-# 霧 kiri
+<p align="center">
+  <img src="docs/screenshots/banner.webp" alt="kiri" width="100%">
+</p>
 
-My Hyprland desktop on CachyOS. Dark, mostly monochrome, with Japanese woodblock prints as wallpapers. *Kiri* means mist.
+<p align="center">
+  My Hyprland desktop on CachyOS.<br>
+  Quiet, mostly grey, with old Japanese prints for wallpapers.
+</p>
 
-![The desktop: a snowy river print under a thin bar](docs/screenshots/01-desktop.jpg)
+<p align="center">
+  <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
+  <a href="#keys">Keys</a> &nbsp;·&nbsp;
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="docs/manual.md">Manual</a>
+</p>
 
-The bar, launcher, notifications, login screen and everything else you click on is one [Quickshell](https://quickshell.org) config. Colours come from a single palette file, with one red that only shows up when something is urgent, failed or recording.
+<br>
 
-![Files, an image viewer and a terminal, tiled](docs/screenshots/02-workspace.jpg)
+<img src="docs/screenshots/desktop.webp" alt="Empty desktop: a snowy river village under a thin bar" width="100%">
 
-| | |
-|---|---|
-| ![Launcher](docs/screenshots/03-launcher.jpg) | ![Session menu](docs/screenshots/07-power-menu.jpg) |
-| ![Audio popup](docs/screenshots/04-audio-sheet.jpg) | ![Calendar popup](docs/screenshots/05-calendar-sheet.jpg) |
-| ![Screen-share picker](docs/screenshots/08-share-picker.jpg) | ![Terminal](docs/screenshots/10-terminal.jpg) |
+*Kiri* (霧) is Japanese for mist. The bar, launcher, notifications, menus and login screen are all built with [Quickshell](https://quickshell.org) and share one set of colours. The interface stays grey so the wallpaper gets to be the colourful part. The one exception is a small red mark for things that are urgent, failed or recording.
 
-The wallpaper picker, with a key to flip between the muted version and the original colours:
+## Screenshots
 
-![Scrolling through the wallpaper picker](docs/screenshots/11-wallpaper-picker.webp)
+<img src="docs/screenshots/workspace.webp" alt="File manager, image viewer and terminal, tiled" width="100%">
 
-The login screen:
+<p align="center">
+  <img src="docs/screenshots/launcher-session.webp" alt="Launcher and session menu" width="100%">
+  <br><sub>Launcher and session menu</sub>
+</p>
 
-![Login screen](docs/screenshots/09-login.jpg)
+<p align="center">
+  <img src="docs/screenshots/audio-calendar.webp" alt="Audio menu and calendar" width="100%">
+  <br><sub>Audio and calendar, both open from the bar</sub>
+</p>
 
-## What's in it
+<p align="center">
+  <img src="docs/screenshots/sharing-terminal.webp" alt="Screen-share picker and terminal" width="100%">
+  <br><sub>Screen sharing with live previews, and kitty with fastfetch</sub>
+</p>
 
-| | |
-|---|---|
-| Compositor | Hyprland 0.57, Lua config |
-| Bar, launcher, notifications, pickers, greeter | Quickshell |
-| Lock and idle | hyprlock, hypridle |
-| Login | greetd, with ReGreet as a fallback |
+<p align="center">
+  <img src="docs/screenshots/picker-clip.webp" alt="Scrolling through the wallpaper picker" width="100%">
+  <br><sub>Wallpaper picker. <kbd>G</kbd> flips between the muted version and the original colours</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/login.webp" alt="Login screen" width="100%">
+  <br><sub>Login screen. おかえり means "welcome back"</sub>
+</p>
+
+## Keys
+
+| Keys | What it does |
+|:--|:--|
+| <kbd>Super</kbd> + <kbd>Space</kbd> | Launcher, then <kbd>Tab</kbd> for clipboard history |
+| <kbd>Super</kbd> + <kbd>Return</kbd> | Terminal |
+| <kbd>Super</kbd> + <kbd>1</kbd> to <kbd>4</kbd>, or scroll | Switch workspace |
+| <kbd>Super</kbd> + <kbd>Q</kbd> | Close window |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> | Screenshot. The screen freezes while you pick an area |
+| <kbd>Super</kbd> + <kbd>W</kbd> | Wallpapers |
+| <kbd>Super</kbd> + <kbd>X</kbd> | Lock, suspend, log out, restart, shut down |
+
+The rest are in [keybindings](docs/keybindings.md).
+
+## What it runs on
+
+| Part | What I use |
+|:--|:--|
+| Compositor | [Hyprland](https://hypr.land) 0.57, configured in Lua |
+| Shell | [Quickshell](https://quickshell.org) |
+| Lock and login | hyprlock, hypridle, greetd |
 | Terminal | kitty, fish, fastfetch |
 | Files | Thunar |
 | Wallpaper | awww |
@@ -38,7 +78,10 @@ The login screen:
 
 ## Install
 
-This is built around my own machine (one 1440p monitor, an NVIDIA card, two data SSDs), so read the scripts before running them on yours. On an up-to-date CachyOS:
+> [!NOTE]
+> This is set up for my PC: one 1440p monitor, an NVIDIA card and two extra SSDs. Have a look through the scripts before running them on yours.
+
+On an up-to-date CachyOS:
 
 ```sh
 sudo pacman -S --needed git
@@ -46,19 +89,13 @@ git clone https://github.com/ibraking09/kiri.git ~/desktop-project
 ~/desktop-project/bootstrap.sh
 ```
 
-It installs the packages, links the configs into `~/.config` and sets up the wallpapers. Anything it replaces is moved to `backups/`, and it asks before each step that needs sudo. Keep the folder where it is afterwards, because the configs are symlinks into it.
+The script installs the packages, links the configs into `~/.config` and sets up the wallpapers. It asks before anything that needs sudo, and whatever it replaces goes to `backups/`. Don't move the folder afterwards, since the configs are links into it.
 
-If you're wiping the PC, follow the [restore guide](docs/restore.md) instead. Personal files aren't in this repo.
+## More
 
-## Docs
+- [Manual](docs/manual.md) for changing things, fixing things and undoing it all
+- [Design notes](docs/design.md) with the colours, sizes and timings
+- [Packages](docs/packages.md) and what each one is for
+- [Restore guide](docs/restore.md) for reinstalling the whole PC
 
-- [Keybindings](docs/keybindings.md)
-- [Manual](docs/manual.md): changing things, troubleshooting, undoing it all
-- [Restore guide](docs/restore.md): reinstalling from scratch
-- [Design notes](docs/design.md): colours, sizes, timings
-- [Packages](docs/packages.md)
-- [Wallpaper credits](wallpapers/CREDITS.md): prints by Kawase Hasui and Takahashi Shōtei
-
-## License
-
-[MIT](LICENSE) for the configs and scripts. The wallpapers are separate; see their [credits](wallpapers/CREDITS.md).
+The wallpapers are prints by Kawase Hasui and Takahashi Shōtei ([credits](wallpapers/CREDITS.md)). Everything else is under the [MIT license](LICENSE).
