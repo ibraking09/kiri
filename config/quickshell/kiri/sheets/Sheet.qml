@@ -15,6 +15,7 @@ PanelWindow {
     required property string name
     property var barWindow
     property int cardWidth: 320
+    property int openDuration: Style.normal  // fade + drop-in time when opening
     default property alias content: col.data
     readonly property bool open: Ui.sheet === name
     readonly property int pad: Style.shadowPad
@@ -48,8 +49,8 @@ PanelWindow {
             x: Math.round(Math.max(12, Math.min(sheet.width - width - 12, Ui.sheetAnchorX - width / 2)))
             y: sheet.open ? 8 : 2
             opacity: sheet.open ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: sheet.open ? Style.normal : Style.fast } }
-            Behavior on y { NumberAnimation { duration: Style.normal; easing.type: Easing.BezierSpline; easing.bezierCurve: Style.kiri } }
+            Behavior on opacity { NumberAnimation { duration: sheet.open ? sheet.openDuration : Style.fast } }
+            Behavior on y { NumberAnimation { duration: sheet.openDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: Style.kiri } }
 
             Column {
                 id: col
