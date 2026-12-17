@@ -12,7 +12,6 @@ Sheet {
     id: root
     name: "tray"
     cardWidth: 260
-    openDuration: Style.fast  // right-click menus should feel instant
 
     // stack of menu handles: [root menu, submenu, …]
     property var stack: []
