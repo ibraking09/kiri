@@ -22,8 +22,8 @@ Sheet {
             anchors { left: si.right; leftMargin: 12; verticalCenter: parent.verticalCenter }
             Label { text: Net.summary; color: Theme.washi }
             Label { font.pixelSize: Style.small; color: Theme.stone
-                text: Net.wiredUp ? ((Net.wired.linkSpeed > 0 ? Net.wired.linkSpeed + " Mb/s · " : "") + "Connected")
-                    : Net.wifiActive ? Math.round(Net.wifiStrength * 100) + " % signal" : "No connection" }
+                text: Net.wiredUp ? ((Net.wired.linkSpeed > 0 ? Net.wired.linkSpeed + " Mb/s · " : "") + (Net.limited ? "No internet" : "Connected"))
+                    : Net.wifiActive ? Math.round(Net.wifiStrength * 100) + " % signal" + (Net.limited ? " · no internet" : "") : "No connection" }
         }
     }
 
@@ -100,9 +100,6 @@ Sheet {
 
     Item {
         width: parent.width; height: 24
-        TextButton { anchors.right: parent.right; text: "Network settings…"
-            onClicked: { Ui.sheet = ""; Ui.launch(["nm-connection-editor"]) }
-            visible: false }
         TextButton { anchors.right: parent.right; text: "Advanced…"
             onClicked: { Ui.sheet = ""; Ui.launch(["kitty", "--class", "kiri-float", "-e", "nmtui"], "nmtui") } }
     }

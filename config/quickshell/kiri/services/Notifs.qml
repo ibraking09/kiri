@@ -3,10 +3,18 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Notifications
+import Quickshell.Services.Pipewire
 
 Singleton {
     id: root
     property bool dnd: false
+    // While the screen is shared or recorded, nothing pops up, so it can't end up on
+    // the call or in the clip; notifications still land in the list and light the bell.
+    // A share is the portal's PipeWire video source, which exists only while a share
+    // runs (Hyprland's "screencast" event is no use: grim screenshots fire it too).
+    readonly property bool sharing: Pipewire.nodes.values.some(n => n.name === "xdg-desktop-portal-hyprland")
+    readonly property bool onAir: Ui.recording || sharing
+    onOnAirChanged: if (onAir) popups = popups.filter(p => p.urgency === NotificationUrgency.Critical)
     property int unread: 0
     property var popups: []                      // notifications currently shown as toasts
     // id → arrival time in ms (the spec has no timestamp); survives shell reloads
@@ -64,12 +72,14 @@ Singleton {
         onNotification: n => {
             n.tracked = true
             if (!root.times[n.id]) { root.times[n.id] = Date.now(); kept.json = JSON.stringify(root.times) }
+            const id = n.id
+            n.closed.connect(() => { delete root.times[id]; kept.json = JSON.stringify(root.times) })
             // carried over from before a shell reload: keep in the list, don't count or pop it again
             if (n.lastGeneration) return
             if (!Ui.sheet || Ui.sheet !== "notifications") root.unread++
             const critical = n.urgency === NotificationUrgency.Critical
             if (Ui.sheet === "notifications") return   // already looking at the list
-            if (!root.dnd || critical) root.popups = [n].concat(root.popups).slice(0, 3)
+            if ((!root.dnd && !root.onAir) || critical) root.popups = [n].concat(root.popups).slice(0, 3)
         }
     }
 

@@ -12,7 +12,11 @@ Singleton {
     readonly property bool wiredUp: wired?.connected ?? false
     readonly property var wifiActive: wifi ? wifi.networks.values.find(n => n.connected) ?? null : null
     readonly property real wifiStrength: wifiActive?.signalStrength ?? 0
-    readonly property bool online: Networking.connectivity === NetworkConnectivity.Full || wiredUp || wifiActive !== null
+    readonly property bool connected: wiredUp || wifiActive !== null
+    // joined a network that doesn't reach the internet (e.g. a captive portal before logging in)
+    readonly property bool limited: connected && (Networking.connectivity === NetworkConnectivity.Portal
+                                               || Networking.connectivity === NetworkConnectivity.Limited)
+    readonly property bool online: Networking.connectivity === NetworkConnectivity.Full || (connected && !limited)
 
     readonly property var bt: Bluetooth.defaultAdapter
     readonly property bool btOn: bt?.enabled ?? false

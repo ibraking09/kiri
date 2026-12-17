@@ -27,11 +27,13 @@ Sheet {
         width: parent.width; height: 28
         Row {
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 10
-            Text { text: cal.kanjiMonths[cal.shown.getMonth()]; font.family: Theme.fontJp; font.pixelSize: Style.title
+            spacing: 9
+            Text { id: kanji; text: cal.kanjiMonths[cal.shown.getMonth()]
+                font.family: Theme.fontJp; font.pixelSize: 17; font.weight: Font.Medium
+                font.letterSpacing: 1; renderType: Text.NativeRendering
                 color: Theme.washi; anchors.verticalCenter: parent.verticalCenter }
             Label { text: Qt.formatDate(cal.shown, "MMMM yyyy"); color: Theme.stone; font.pixelSize: Style.small
-                anchors.verticalCenter: parent.verticalCenter }
+                anchors.baseline: kanji.baseline }
         }
         Row {
             anchors { right: parent.right; verticalCenter: parent.verticalCenter }

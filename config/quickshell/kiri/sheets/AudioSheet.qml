@@ -18,7 +18,7 @@ Sheet {
     Column {
         width: parent.width; spacing: 2
         Repeater {
-            model: Audio.sinks
+            model: ScriptModel { values: Audio.sinks }
             DeviceRow { required property var modelData; node: modelData; current: Audio.sink === modelData
                 onClicked: Pipewire.preferredDefaultAudioSink = modelData }
         }
@@ -33,7 +33,7 @@ Sheet {
     Column {
         width: parent.width; spacing: 2
         Repeater {
-            model: Audio.sources
+            model: ScriptModel { values: Audio.sources }
             DeviceRow { required property var modelData; node: modelData; current: Audio.source === modelData
                 onClicked: Pipewire.preferredDefaultAudioSource = modelData }
         }
@@ -43,7 +43,7 @@ Sheet {
     Hairline { width: parent.width; visible: Audio.streams.length > 0 }
     Caption { text: "Apps"; visible: Audio.streams.length > 0 }
     Repeater {
-        model: Audio.streams
+        model: ScriptModel { values: Audio.streams }   // rows survive other nodes changing, so a drag isn't cut off
         Column {
             required property var modelData
             width: parent.width; spacing: 2

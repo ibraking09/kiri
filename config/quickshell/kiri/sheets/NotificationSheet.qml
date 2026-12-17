@@ -40,7 +40,7 @@ Sheet {
             id: list
             width: parent.width; spacing: 6
             Repeater {
-                model: Notifs.list.slice().reverse()
+                model: ScriptModel { values: Notifs.list.slice().reverse() }
                 NotificationCard { required property var modelData; notification: modelData; width: list.width; compact: true }
             }
         }

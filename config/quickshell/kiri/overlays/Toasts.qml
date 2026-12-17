@@ -26,7 +26,9 @@ PanelWindow {
         width: 360
         spacing: 8
         Repeater {
-            model: Notifs.popups
+            // ScriptModel keeps existing toasts when the list changes; a plain array
+            // would rebuild them all, replaying their fade-in and restarting their timers
+            model: ScriptModel { values: Notifs.popups }
             Glass {
                 id: toast
                 required property var modelData
