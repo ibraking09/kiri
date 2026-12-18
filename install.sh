@@ -181,7 +181,7 @@ run systemctl --user daemon-reload
 # Services that belong to the session (WantedBy=graphical-session.target).
 # Enabled only — they start with the next Hyprland session. hypridle in
 # particular is never started from here, so installing cannot lock the screen.
-ENABLE=(hyprpolkitagent.service kiri-clip-clear.service cliphist.service kiri-wallpaper.service kiri-udiskie.service kiri-playerctld.service kiri-shell.service hypridle.service)
+ENABLE=(hyprpolkitagent.service kiri-clip-clear.service cliphist.service kiri-wallpaper.service kiri-udiskie.service kiri-playerctld.service kiri-shell.service kiri-helium.service hypridle.service)
 for s in "${ENABLE[@]}"; do
     run systemctl --user enable "$s"
 done

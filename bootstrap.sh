@@ -58,6 +58,7 @@ step "7/7  by hand"
 cat <<'EOF'
   • Log out and back in (or reboot) to start everything in the new session.
   • Helium: chrome://extensions → Developer mode → Load unpacked → config/helium/kiri-theme
+    and Settings → System → "Continue running background apps when Helium is closed" on (instant Super+B)
   • AppImages: put them back with  ~/.config/kiri/bin/kiri-appimage add <file>
   • Steam libraries: Steam → Settings → Storage → Add Drive → /mnt/NVME-SSD and /mnt/SATA-SSD
   • Suspend on NVIDIA: sudo system/nvidia-suspend.sh, then reboot

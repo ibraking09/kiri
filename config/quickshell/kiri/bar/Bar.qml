@@ -1,7 +1,6 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import Quickshell.Services.SystemTray
 import qs
 import qs.components
 import qs.services
@@ -42,8 +41,8 @@ PanelWindow {
             icon: "record"; tint: Theme.shu
             onClicked: Quickshell.execDetached([Quickshell.env("HOME") + "/.config/kiri/bin/kiri-record", "stop"])
         }
-        Tray { barWindow: bar; anchors.verticalCenter: parent.verticalCenter }
-        Item { width: SystemTray.items.values.length > 0 ? 8 : 0; height: 1 }
+        Tray { id: tray; barWindow: bar; anchors.verticalCenter: parent.verticalCenter }
+        Item { width: tray.items.length > 0 ? 8 : 0; height: 1 }
 
         StatusButton { name: "audio"; icon: Audio.icon
             onWheel: e => Audio.nudge(e.angleDelta.y > 0 ? 0.05 : -0.05)

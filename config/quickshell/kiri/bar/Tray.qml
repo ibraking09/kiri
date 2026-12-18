@@ -10,9 +10,12 @@ import qs.services
 Row {
     id: root
     property var barWindow
+    // Helium preloads in the background (kiri-helium.service); its icon for that is left out.
+    readonly property var items: SystemTray.items.values.filter(i =>
+        !(i.id.startsWith("chrome_status_icon_") && i.tooltipTitle === "Helium"))
     spacing: 4
     Repeater {
-        model: SystemTray.items
+        model: ScriptModel { values: root.items }
         MouseArea {
             id: item
             required property SystemTrayItem modelData

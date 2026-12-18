@@ -1,0 +1,20 @@
+[Unit]
+Description=KIRI Helium preload (Super+B opens at once)
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+ConditionPathExists=/usr/bin/helium-browser
+
+# Runs with no window; a normal launch then only asks it for one. Needs "Continue
+# running background apps when Helium is closed" on (Helium → Settings → System),
+# otherwise it exits again straight away.
+# KillMode=mixed: only the main process gets SIGTERM, so it shuts down cleanly.
+[Service]
+ExecStart=/usr/bin/helium-browser --no-startup-window --keep-alive-for-test
+Restart=on-failure
+RestartSec=3
+KillMode=mixed
+Slice=app.slice
+
+[Install]
+WantedBy=graphical-session.target

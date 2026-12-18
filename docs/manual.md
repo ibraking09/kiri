@@ -25,7 +25,7 @@ desktop-project/
 │   │                       · kiri-extract (archives: extract in place) · kiri-appimage (AppImages → launcher)
 │   ├── quickshell/kiri/    the shell: shell.qml, bar/ sheets/ launcher/ overlays/ components/ services/,
 │   │                       Theme.qml (generated), Icons.qml (line icons), share-picker.qml
-│   ├── systemd/user/       kiri-shell, kiri-wallpaper, kiri-udiskie, kiri-playerctld, kiri-clip-clear
+│   ├── systemd/user/       kiri-shell, kiri-wallpaper, kiri-udiskie, kiri-playerctld, kiri-helium, kiri-clip-clear
 │   ├── kitty/  gtk/  qt6ct/  gtksourceview/ (KIRI scheme for GNOME Text Editor)
 │   ├── fish/               conf.d/kiri.fish (colours, transient prompt) · functions/fish_prompt.fish
 │   ├── fastfetch/          config.jsonc + kiri.png (ensō logo, tools/make-fastfetch-logo)
@@ -50,7 +50,7 @@ Outside the repo: wallpapers in `~/.local/share/kiri/wallpapers/`; the generated
 1. **greetd** on tty1 runs `/etc/greetd/kiri-greeter/run.sh`, which starts the **KIRI greeter** (Quickshell) in **cage**. If it fails to start, it starts **ReGreet** instead, so you can always log in.
 2. The greeter launches the last-used session (normally Hyprland; the session list is in the bottom-right corner).
 3. **Hyprland** reads `~/.config/hypr/hyprland.lua`, loads the environment from `~/.config/kiri/env.conf`, pushes it to systemd/D-Bus, and starts `graphical-session.target`.
-4. These user services start with the session and restart on failure: `kiri-shell` (Quickshell), `kiri-wallpaper` (awww + last wallpaper), `kiri-udiskie`, `kiri-playerctld` (media keys control the last active player), `hyprpolkitagent`, `cliphist`, `hypridle`.
+4. These user services start with the session and restart on failure: `kiri-shell` (Quickshell), `kiri-wallpaper` (awww + last wallpaper), `kiri-udiskie`, `kiri-playerctld` (media keys control the last active player), `kiri-helium` (keeps the browser ready), `hyprpolkitagent`, `cliphist`, `hypridle`.
    `kiri-clip-clear` runs once before them and empties the clipboard history and its image previews, so history lasts one login. To keep it across logins: `systemctl --user disable kiri-clip-clear`.
 5. **Idle:** lock at 10 min (5 s grace: move the mouse to cancel), screen off at 12 min, never auto-suspend. Fullscreen windows and video players inhibit idle.
 
@@ -73,11 +73,12 @@ Outside the repo: wallpapers in `~/.local/share/kiri/wallpapers/`; the generated
 - **Launcher apps:** `config/kiri/launcher-hidden` lists apps the launcher hides (desktop-file ids). They stay installed; delete a line to bring one back, and the launcher picks it up on save.
 - **Icons:** `tools/make-icon-theme [grey|black|white|…]` rebuilds KIRI-Papirus (Papirus-Dark) with another folder colour.
 - **Helium:** `chrome://extensions` → Developer mode → Load unpacked → `config/helium/kiri-theme`. It's colours only; Chromium draws its own accent from the theme. Undo: Settings → Appearance → Reset to default.
+- **Helium preload:** `kiri-helium` starts Helium without a window at login, so `Super + B` opens one in about 0.1 s instead of 0.7 s. It needs Settings → System → "Continue running background apps when Helium is closed" switched on, and its tray icon is hidden in `bar/Tray.qml`. After a Helium update, `systemctl --user restart kiri-helium` (or logging in again) loads the new version; it closes open Helium windows. Undo: `systemctl --user disable --now kiri-helium` and switch the setting off.
 - **Firefox** (optional, not installed now): `config/firefox/` restyles it if you install it again; re-run `./install.sh` to link it into the profile.
 
 ## Maintenance
 - **Re-apply after pulling changes:** `./install.sh` (idempotent; `--dry-run` shows what it would do).
-- **Services:** `systemctl --user status kiri-shell kiri-wallpaper kiri-udiskie kiri-playerctld hyprpolkitagent cliphist hypridle`.
+- **Services:** `systemctl --user status kiri-shell kiri-wallpaper kiri-udiskie kiri-playerctld kiri-helium hyprpolkitagent cliphist hypridle`.
 - **AppImages:** `~/.config/kiri/bin/kiri-appimage add ~/Downloads/Some.AppImage` moves it to `~/Applications/`, reads its name and icon from inside the file (without running it) and adds it to the launcher. `… list` shows them; `… remove <name>` takes one out. They start with `GTK_USE_PORTAL=1`, so their Open/Browse dialogs are the system picker instead of the AppImage's own unthemed one. A newer version: `add` the new download, which replaces the old file.
 - **Shell IPC** (scriptable): `qs -c kiri ipc show` lists targets, e.g. `qs -c kiri ipc call sheet toggle audio`, `… launcher toggle`, `… notifications dnd`.
 - **How the shell behaves:**
@@ -133,7 +134,7 @@ A plain text login is always on another TTY: **Ctrl + Alt + F2**.
 | No shell and no terminal | `Super + Return` opens kitty; `Super + Ctrl + Shift + E` exits Hyprland |
 
 **Full rollback** (back to the system as it was before KIRI):
-1. `systemctl --user disable --now kiri-shell kiri-wallpaper kiri-udiskie kiri-playerctld hypridle hyprsunset hyprpolkitagent cliphist kiri-clip-clear`
+1. `systemctl --user disable --now kiri-shell kiri-wallpaper kiri-udiskie kiri-playerctld kiri-helium hypridle hyprsunset hyprpolkitagent cliphist kiri-clip-clear`
 2. Remove the links this repo created (`find ~/.config ~/.config/mozilla -maxdepth 3 -lname "$HOME/desktop-project/*"` lists them; this includes the Firefox profile's `chrome` and `user.js`), then move the originals back from `backups/<timestamp>/`.
 3. Reset the desktop settings: `for k in gtk-theme color-scheme icon-theme cursor-theme cursor-size font-name document-font-name monospace-font-name font-antialiasing font-hinting; do gsettings reset org.gnome.desktop.interface $k; done`
 4. Folder, archive, image, text and media defaults: delete the `inode/directory=thunar.desktop`, `…=kiri-extract.desktop`, `image/…=org.gnome.Loupe.desktop`, `text/…=org.gnome.TextEditor.desktop` and `…=io.github.celluloid_player.Celluloid.desktop` lines in `~/.config/mimeapps.list`, and `rm ~/.local/share/applications/kiri-extract.desktop`. Thunar list view: `xfconf-query -c thunar -p /default-view -r`.
