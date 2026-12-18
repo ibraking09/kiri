@@ -3,7 +3,7 @@ backups/
 screenshots/raw/
 .env
 
-# wallpapers: only the 11 cropped public-domain originals are committed (wallpapers/originals/);
+# wallpapers: only the 18 cropped public-domain originals are committed (wallpapers/originals/);
 # downloads, graded copies and thumbnails are built into ~/.local/share/kiri/wallpapers
 config/helium/kiri-theme/Cached Theme.pak
 __pycache__/

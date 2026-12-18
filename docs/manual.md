@@ -40,7 +40,7 @@ desktop-project/
 │   ├── zz-hide-boot-entries.hook  pacman hook: removes a duplicate anti-cheat boot entry (docs/restore.md)
 │   └── nvidia-suspend.sh   NVIDIA's own suspend/resume services instead of the driver's in-kernel path (--undo, --status)
 ├── tools/                  commons_fetch.py, grade-wallpapers, make-greeter, make_enso.py, make-icon-theme, make-fastfetch-logo
-├── wallpapers/             originals/ (the 11 cropped prints, public domain), CREDITS.md, sources.txt, crops.tsv
+├── wallpapers/             originals/ (the 18 cropped prints, public domain), CREDITS.md, sources.txt, crops.tsv
 ├── docs/                   this manual, restore guide, keybindings, design notes, packages, the original prompt, screenshots/
 └── backups/                (gitignored) everything install.sh replaced, by timestamp
 ```
@@ -56,7 +56,7 @@ Outside the repo: wallpapers in `~/.local/share/kiri/wallpapers/`; the generated
 
 ## Wallpapers
 - **Change:** `Super + W` opens the picker: scroll wheel or ←/→ to browse, left-click or `Enter` applies (600 ms crossfade), `G` toggles between the ink-wash grade and the original. The choice is remembered; the lock screen follows it.
-- **The set:** shin-hanga woodblock prints by Kawase Hasui and Takahashi Shōtei, public-domain museum and library scans (`wallpapers/CREDITS.md`).
+- **The set:** shin-hanga woodblock prints by Kawase Hasui, Takahashi Shōtei and Ohara Koson, public-domain museum and library scans (`wallpapers/CREDITS.md`).
 - **Where:** `~/.local/share/kiri/wallpapers/{originals,graded,thumbs}`.
 - **Add your own:** `tools/grade-wallpapers --add ~/Pictures/photo.jpg [name]` center-crops it to 16:9, scales it to 2560×1440, and writes the original, the ink-wash copy and both thumbnails. It shows up in the picker the next time you open it. For a hand-chosen crop, add a line to `wallpapers/crops.tsv` instead.
 - **Rebuild everything:** `tools/grade-wallpapers --restore` (from the originals in the repo). From scratch: `python3 -I tools/commons_fetch.py wallpapers/sources.txt ~/.local/share/kiri/wallpapers/download 3840 && tools/grade-wallpapers`.

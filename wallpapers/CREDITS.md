@@ -1,6 +1,6 @@
 # Wallpaper credits
 
-Japanese landscape prints from the early 20th century (*shin-hanga*), by **Kawase Hasui** (川瀬巴水, 1883–1957) and **Takahashi Shōtei** (高橋松亭, 1871–1945). They're museum and library scans, each tagged public domain on Wikimedia Commons.
+Japanese landscape prints from the early 20th century (*shin-hanga*), by **Kawase Hasui** (川瀬巴水, 1883–1957), **Takahashi Shōtei** (高橋松亭, 1871–1945) and **Ohara Koson** (小原古邨, 1877–1945). They're museum and library scans, each tagged public domain or CC0 on Wikimedia Commons.
 
 The cropped originals are in `wallpapers/originals/`. To fetch and crop them again from the source scans:
 
@@ -22,12 +22,19 @@ tools/grade-wallpapers        # crops (wallpapers/crops.tsv) → originals/, gra
 | 09 | `09-snow-at-tsukishima` | Snow at Tsukishima (Twenty Views of Tokyo) | Kawase Hasui | 1930 | National Diet Library 2586549 | [link](https://commons.wikimedia.org/wiki/File:NDL-DC_2586549-35_Kawase_Hasui_S05_crd.jpg) |
 | 10 | `10-shiba-park-snow` | Shiba Park in Snow | Kawase Hasui | 1931 | National Diet Library 2586549 | [link](https://commons.wikimedia.org/wiki/File:NDL-DC_2586549-36_Kawase_Hasui_S0601_crd.jpg) |
 | 11 | `11-omori-coast` | Ōmori Coast (Twenty Views of Tokyo) | Kawase Hasui | 1930 | National Diet Library 2586550 | [link](https://commons.wikimedia.org/wiki/File:NDL-DC_2586550-07_Kawase_Hasui_S05_crd.jpg) |
+| 12 | `12-early-autumn-in-urayasu` | Hatsuaki no Urayasu (Early Autumn in Urayasu) | Kawase Hasui | 1931 | National Diet Library 2586549 | [link](https://commons.wikimedia.org/wiki/File:NDL-DC_2586549-44_Kawase_Hasui_S0610_crd.jpg) |
+| 13 | `13-ikegami-setting-sun` | Ikegami Ichinokura, Setting Sun (Twenty Views of Tokyo) | Kawase Hasui | 1928 | National Diet Library 2586549 | [link](https://commons.wikimedia.org/wiki/File:NDL-DC_2586549-06_Kawase_Hasui_S03_crd.jpg) |
+| 14 | `14-futami-rocks` | Futamigaura (the Meoto Iwa rocks at Futami) | Kawase Hasui | 1933 | National Diet Library 2586550 | [link](https://commons.wikimedia.org/wiki/File:NDL-DC_2586550-62_Kawase_Hasui_S0805_crd.jpg) |
+| 15 | `15-boats-at-sunset` | Boats at Sunset | Ohara Koson | 1900–1936 | Rijksmuseum RP-P-2005-478 | [link](https://commons.wikimedia.org/wiki/File:Boten_en_ondergaande_zon.,_RP-P-2005-478.jpg) |
+| 16 | `16-fuji-at-dawn` | Mount Fuji at dawn (descriptive title) | Kawase Hasui | 1933 | National Diet Library 2586550 | [link](https://commons.wikimedia.org/wiki/File:NDL-DC_2586550-25_Kawase_Hasui_S0802_crd.jpg) |
+| 17 | `17-kiyosu-bridge` | Kiyosu-bashi (Kiyosu Bridge) | Kawase Hasui | 1931 | National Diet Library 2586549 | [link](https://commons.wikimedia.org/wiki/File:NDL-DC_2586549-38_Kawase_Hasui_S0602_crd.jpg) |
+| 18 | `18-hinomisaki-pines` | Izumo Hinomisaki (Souvenirs of Travel III) | Kawase Hasui | 1924 | via Commons | [link](https://commons.wikimedia.org/wiki/File:Tabi_miyage_dai_sansh%C5%AB,_Izumo_Hinomisaki_by_Kawase_Hasui.jpg) |
 
-**Licence.** Every file above carries a public-domain tag on Commons. Takahashi Shōtei
-died in 1945. Kawase Hasui died in 1957, so his work entered the Japanese public domain in 2008
+**Licence.** Every file above carries a public-domain or CC0 tag on Commons. Takahashi Shōtei
+and Ohara Koson died in 1945. Kawase Hasui died in 1957, so his work entered the Japanese public domain in 2008
 under the life + 50 rule then in force; Japan's 2018 extension to life + 70 was not
 retroactive. The source institutions publish these scans as open data. Prints
-published after 1930 (01, 02, 10) may have a different status in the United States, so check
+published after 1930 (01, 02, 10, 12, 14, 16, 17) may have a different status in the United States, so check
 before redistributing them.
 
 **Processing.** The images are cropped to 16:9 to remove margins, cartouches and seals

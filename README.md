@@ -99,4 +99,4 @@ The script installs the packages, links the configs into `~/.config` and sets up
 - [Packages](docs/packages.md) and what each one is for
 - [Restore guide](docs/restore.md) for reinstalling the whole PC
 
-The wallpapers are prints by Kawase Hasui and Takahashi Shōtei ([credits](wallpapers/CREDITS.md)). Everything else is under the [MIT license](LICENSE).
+The wallpapers are prints by Kawase Hasui, Takahashi Shōtei and Ohara Koson ([credits](wallpapers/CREDITS.md)). Everything else is under the [MIT license](LICENSE).

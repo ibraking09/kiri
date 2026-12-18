@@ -18,7 +18,7 @@ import pathlib, shutil, subprocess, sys
 REPO = pathlib.Path(__file__).resolve().parent.parent
 BASE = pathlib.Path.home() / ".local/share/kiri/wallpapers"
 W, H = 2560, 1440
-THUMB = "960x540"    # the picker shows the selection at 576×324
+THUMB = "960x540"    # the picker shows the selection at 336×189
 
 def run(*a): subprocess.run(a, check=True)
 def size(p): return map(int, subprocess.run(["magick", "identify", "-format", "%w %h", str(p)], capture_output=True, text=True, check=True).stdout.split())
