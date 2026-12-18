@@ -9,8 +9,8 @@ import qs
 import qs.components
 import qs.services
 
-// Wallpaper picker: an endless filmstrip. The centre is the selection, shown large; the rest
-// recede and dissolve at the card's edges.
+// Wallpaper picker: a small card with an endless filmstrip. The centre is the selection, shown
+// larger; the rest recede and dissolve at the card's edges.
 // Scroll wheel or ←/→ browse · click (or Enter) applies · G toggles ink-wash/original · Esc closes.
 PanelWindow {
     id: wp
@@ -25,11 +25,11 @@ PanelWindow {
     mask: Region { item: card }
 
     // tile sizes (16:9) and the gap between any two of them
-    readonly property int selW: 576
-    readonly property int selH: 324
-    readonly property int tileW: 416
-    readonly property int tileH: 234
-    readonly property int gap: 20
+    readonly property int selW: 336
+    readonly property int selH: 189
+    readonly property int tileW: 224
+    readonly property int tileH: 126
+    readonly property int gap: 14
 
     property var files: []            // copy of Walls.files, replaced only when the list really differs
     readonly property int count: files.length
@@ -70,7 +70,7 @@ PanelWindow {
         id: card
         anchors.horizontalCenter: parent.horizontalCenter
         y: Style.shadowPad + (Ui.wallpaper ? 0 : 12)
-        width: Math.min(parent.width - 96, 2192)
+        width: Math.min(parent.width - 96, 1080)
         height: strip.height + footer.height
         radius: Theme.radiusLg
         tint: Theme.glassStrong
@@ -93,7 +93,7 @@ PanelWindow {
             Item {
                 id: strip
                 anchors { left: parent.left; right: parent.right; top: parent.top; leftMargin: 1; rightMargin: 1 }
-                height: 24 + wp.selH + 16
+                height: 20 + wp.selH + 10
                 // dissolve at both edges instead of ending in a cut
                 layer.enabled: true
                 layer.effect: MultiEffect { maskEnabled: true; maskSource: edges; maskThresholdMin: 0.5; maskSpreadAtMin: 1 }
@@ -112,7 +112,7 @@ PanelWindow {
                         height: wp.tileH + (wp.selH - wp.tileH) * f
                         // size and place come from the same number, so every gap stays `gap` wide mid-motion too
                         x: strip.width / 2 - width / 2 + Math.sign(t) * (Math.min(1, a) * ((wp.selW + wp.tileW) / 2 + wp.gap) + Math.max(0, a - 1) * (wp.tileW + wp.gap))
-                        y: 24 + (wp.selH - height) / 2
+                        y: 20 + (wp.selH - height) / 2
                         visible: x < strip.width && x + width > 0
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
@@ -125,7 +125,7 @@ PanelWindow {
                             Image {
                                 anchors.fill: parent
                                 source: d.a < 5 ? Walls.thumb(d.modelData) : ""      // two tiles ahead of what's visible
-                                sourceSize: Qt.size(960, 540)
+                                sourceSize: Qt.size(672, 378)
                                 fillMode: Image.PreserveAspectCrop
                                 asynchronous: true
                                 retainWhileLoading: true
@@ -139,8 +139,8 @@ PanelWindow {
                             }
                         }
                         Rectangle {   // selection hairline
-                            anchors { fill: parent; margins: -5 }
-                            radius: Theme.radiusMd + 5
+                            anchors { fill: parent; margins: -4 }
+                            radius: Theme.radiusMd + 4
                             color: "transparent"
                             border.width: 1
                             border.color: Theme.washi
@@ -167,8 +167,8 @@ PanelWindow {
                     gradient: Gradient {
                         orientation: Gradient.Horizontal
                         GradientStop { position: 0; color: "transparent" }
-                        GradientStop { position: 0.06; color: "white" }
-                        GradientStop { position: 0.94; color: "white" }
+                        GradientStop { position: 0.12; color: "white" }
+                        GradientStop { position: 0.88; color: "white" }
                         GradientStop { position: 1; color: "transparent" }
                     }
                 }
@@ -177,11 +177,11 @@ PanelWindow {
             // one line of text: grade · title · counter
             Item {
                 id: footer
-                anchors { left: parent.left; right: parent.right; top: strip.bottom; leftMargin: 24; rightMargin: 24 }
-                height: 64
+                anchors { left: parent.left; right: parent.right; top: strip.bottom; leftMargin: 16; rightMargin: 20 }
+                height: 44
 
                 Row {
-                    anchors { left: parent.left; top: parent.top; topMargin: 10 }
+                    anchors { left: parent.left; verticalCenter: parent.verticalCenter }
                     spacing: 4
                     Repeater {
                         model: [{ name: "ink-wash", on: true }, { name: "original", on: false }]
@@ -200,22 +200,14 @@ PanelWindow {
                     }
                 }
 
-                Column {
-                    anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 4 }
-                    spacing: 4
+                Label {
+                    anchors.centerIn: parent
                     visible: wp.count > 0
-                    Label { anchors.horizontalCenter: parent.horizontalCenter; color: Theme.washi; font.pixelSize: Style.title; font.weight: Font.Medium
-                        text: wp.title(wp.file) }
-                    Row {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        spacing: 6
-                        readonly property bool used: wp.inUse(wp.file)
-                        Rectangle { visible: parent.used; anchors.verticalCenter: parent.verticalCenter; width: 5; height: 5; radius: 2.5; color: Theme.washi }
-                        Label { color: Theme.stone; font.pixelSize: Style.small; text: parent.used ? "in use" : "enter or click to apply" }
-                    }
+                    color: Theme.washi; font.weight: Font.Medium
+                    text: wp.title(wp.file)
                 }
 
-                Label { anchors { right: parent.right; top: parent.top; topMargin: 14 }
+                Label { anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                     font.pixelSize: Style.small; color: Theme.stone
                     text: wp.count ? (wp.current + 1) + " / " + wp.count : "" }
             }

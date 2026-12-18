@@ -77,7 +77,7 @@ Hyprland's own layer animation is off for the shell's windows, since QML already
 
 **Notifications.** 360 px cards at the top right, three at most, the rest go to the list. They last 5 seconds, or until dismissed if urgent.
 
-**Wallpaper picker.** A strip along the bottom with the selection at 576×324 and its neighbours at 416×234, always 20 px apart. It loops from 8 wallpapers up.
+**Wallpaper picker.** A small card at the bottom (1080 px wide) with the selection at 336×189 and its neighbours at 224×126, always 14 px apart. It loops from 8 wallpapers up.
 
 **Screenshots.** The screen is captured first and shown as a still, so the region you pick is cropped from that exact frame.
 
